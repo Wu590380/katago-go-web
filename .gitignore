@@ -1,0 +1,14 @@
+# 忽略模型文件（太大，由 setup.ps1 下载；b28 259MB 超出 GitHub 100MB 限制）
+katago/model*.bin.gz
+
+# 引擎压缩包
+katago/*.zip
+
+# 运行日志
+go-web/web_logs/
+go-web/gtp_logs/
+go-web/*.log
+
+# 系统文件
+Thumbs.db
+.DS_Store

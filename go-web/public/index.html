@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>围棋 · KataGo 网页版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>围棋</h1>
+    <span class="engine-badge">KataGo 引擎 · 网页对弈</span>
+  </header>
+
+  <main>
+    <section id="board-wrap">
+      <canvas id="board"></canvas>
+      <div id="status-bar">
+        <span id="status-text">就绪</span>
+        <span id="status-winrate"></span>
+        <span id="status-score"></span>
+        <span id="status-caps"></span>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div class="group">
+        <h3>对局控制</h3>
+        <div class="btn-row">
+          <button id="btn-new" class="btn primary">新对局</button>
+          <button id="btn-undo" class="btn">悔棋</button>
+          <button id="btn-pass" class="btn">停一手</button>
+          <button id="btn-ai" class="btn">AI 落子</button>
+          <button id="btn-score" class="btn">数子</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>设置</h3>
+        <div class="setting">
+          <label>棋盘大小</label>
+          <select id="sel-size">
+            <option value="9">9 路</option>
+            <option value="13">13 路</option>
+            <option value="19" selected>19 路</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>你的棋子</label>
+          <select id="sel-color">
+            <option value="B" selected>执黑（先行）</option>
+            <option value="W">执白（后行）</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>引擎模型</label>
+          <select id="sel-model">
+            <option value="b18">b18（快）</option>
+            <option value="b28" selected>b28（强，默认）</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>AI 思考量</label>
+          <select id="sel-visits">
+            <option value="10">快</option>
+            <option value="50" selected>标准</option>
+            <option value="100">强</option>
+            <option value="200">极强（上限 12 秒）</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label><input type="checkbox" id="chk-show-cands"> 显示候选点</label>
+        </div>
+        <div class="setting">
+          <label><input type="checkbox" id="chk-sound" checked> 落子音效</label>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>棋谱</h3>
+        <ol id="move-list"></ol>
+      </div>
+
+      <div id="msg" class="msg"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>开局可选择你执黑（先行）或执白（后行）。点棋盘交叉点落子，AI 自动应手。双方连续停一手后自动数子，可同意或拒绝。</p>
+  </footer>
+</div>
+
+<!-- 数子弹窗 -->
+<div id="score-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2>数子结果</h2>
+    <div id="score-result" class="score-result">计分中…</div>
+    <div id="score-detail" class="score-detail"></div>
+    <div id="score-ownership-note" class="score-note">棋盘上为 AI 判断的领地归属（仅供参考）</div>
+    <div class="btn-row">
+      <button id="btn-score-agree" class="btn primary">同意结果</button>
+      <button id="btn-score-reject" class="btn">拒绝，继续下</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
